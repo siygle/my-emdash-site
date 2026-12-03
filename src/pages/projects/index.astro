@@ -91,10 +91,12 @@ const visibleCount = tabs.find((tab) => tab.id === activeKind)?.count ?? cards.l
 								<span class="work-kind">{kindLabel.get(card.kind) ?? card.kind}</span>
 								<h3>{card.entry.data.title}</h3>
 								{card.entry.data.summary && <p>{card.entry.data.summary}</p>}
-								{card.date && (
-									<time>{card.date.toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric" })}</time>
-								)}
-								<ResourceCards resources={card.resources} fallbackCover={card.cover} />
+								<div class="work-bottom">
+									{card.date && (
+										<time>{card.date.toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric" })}</time>
+									)}
+									<ResourceCards resources={card.resources} fallbackCover={card.cover} />
+								</div>
 							</article>
 						</li>
 					))}
@@ -162,12 +164,13 @@ const visibleCount = tabs.find((tab) => tab.id === activeKind)?.count ?? cards.l
 	.work-grid { list-style: none; padding: 0; margin: 0; display: grid; gap: calc(var(--wm-gap-in) * 2); grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); }
 	.work-grid li { scroll-margin-top: calc(var(--wm-bar-height) + var(--wm-gap-out)); }
 	.work-grid li[hidden] { display: none; }
-	.work-card { height: 100%; border: 1px solid var(--ctp-surface0); background: var(--ctp-mantle); padding: 1rem 1rem 1.1rem; }
+	.work-card { display: flex; flex-direction: column; height: 100%; border: 1px solid var(--ctp-surface0); background: var(--ctp-mantle); padding: 1rem 1rem 1.1rem; }
 	.work-grid li:target .work-card { border-color: var(--ctp-blue); }
-	.work-kind { display: inline-block; margin-bottom: 0.5rem; font-family: var(--font-ui); font-size: 0.7rem; color: var(--ctp-blue); }
+	.work-kind { align-self: flex-start; display: inline-block; margin-bottom: 0.5rem; font-family: var(--font-ui); font-size: 0.7rem; color: var(--ctp-blue); }
 	.work-kind::before { content: "["; color: var(--ctp-overlay1); }
 	.work-kind::after { content: "]"; color: var(--ctp-overlay1); }
-	.work-card h3 { margin: 0 0 0.4rem; font-family: var(--font-ui); font-size: 1rem; color: var(--ctp-text); }
-	.work-card p { margin: 0 0 0.6rem; color: var(--ctp-subtext1); line-height: 1.55; }
+	.work-card h3 { margin: 0 0 0.4rem; font-family: var(--font-ui); font-size: 1rem; line-height: 1.4; color: var(--ctp-text); }
+	.work-card p { margin: 0 0 0.75rem; color: var(--ctp-subtext1); line-height: 1.55; }
+	.work-bottom { margin-top: auto; }
 	.work-card time { display: block; margin-bottom: 0.8rem; font-family: var(--font-ui); color: var(--ctp-subtext0); font-size: 0.75rem; }
 </style>
